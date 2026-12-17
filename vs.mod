@@ -1,5 +1,9 @@
-module regex
-version 0.1.0
-vertex 0.2
+name = "regex"
+version = "0.1.0"
+vertex = "0.2"
 
-feature unicode default
+defaultFeatures { "unicode" }
+
+features {
+    unicode {}
+}

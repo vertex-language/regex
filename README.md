@@ -6,16 +6,16 @@ Compiled patterns run in guaranteed O(mn) time via a UTF-8 byte automaton, liter
 
 ## Installation
 
-Add `regex` to your `vs.mod`:
-
-```text
-require regex git https://github.com/vertex-language/regex
+```bash
+vertex add regex
 ```
 
-Or with the CLI:
+Or add `regex` to your `vs.mod`:
 
-```bash
-vertex add regex --git https://github.com/vertex-language/regex
+```pkl
+deps {
+    regex = "*"
+}
 ```
 
 ### Features
