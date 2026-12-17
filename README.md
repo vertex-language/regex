@@ -1,32 +1,28 @@
 # regex
 
-Linear-time, Unicode-aware regular expressions for Vertex, with zero external dependencies.
-
-Compiled patterns run in guaranteed O(mn) time via a UTF-8 byte automaton, literal prefix prefiltering, a bounded hybrid lazy DFA, and a PikeVM capture engine. Supports UTF-8 string matching (`regex.Regex`), multi-pattern single-pass matching (`regex.RegexSet`), and raw byte matching (`regex/bytes.Regex`).
+Linear-time, Unicode-aware regular expressions for [Vertex](https://github.com/vertex-language/vertex), with zero external dependencies and guaranteed O(mn) matching.
 
 ## Installation
+
+Install [Vertex](https://github.com/vertex-language/vertex) if you haven't yet:
+
+```bash
+# Linux and macOS
+curl -fsSL https://vertex-language.github.io/install.sh | sh
+```
+
+```powershell
+# Windows (PowerShell)
+irm https://vertex-language.github.io/install.ps1 | iex
+```
+
+Then add `regex` to your module:
 
 ```bash
 vertex add regex
 ```
 
-Or add `regex` to your `vs.mod`:
-
-```pkl
-deps {
-    regex = "*"
-}
-```
-
-### Features
-
-- `unicode` *(default)* — Unicode General Categories (`\p{L}`, `\p{N}`, `\p{P}`, `\p{S}`, `\p{M}`, `\p{Z}`, `\p{C}`), common scripts, Unicode `\d`/`\w`/`\s`/`\b`, and Unicode case folding (`(?i)`). Disable with `--no-default-features` for minimal ASCII-only builds.
-
-## Examples
-
-### Matching, Finding, and Captures
-
-Use raw string literals (`r"..."`) so backslashes never need double-escaping, index captures directly with `&caps["name"]` or `&caps[0]`, or unpack fixed-arity groups with `caps.extract<N>()`:
+## Usage
 
 ```vertex
 import "regex"
@@ -46,6 +42,18 @@ func main() -> regex.Result<()> {
     Ok(())
 }
 ```
+
+Or add `regex` manually in `vs.mod`:
+
+```pkl
+deps {
+    regex = "*"
+}
+```
+
+### Features
+
+- `unicode` *(default)* — Unicode General Categories (`\p{L}`, `\p{N}`, `\p{P}`, `\p{S}`, `\p{M}`, `\p{Z}`, `\p{C}`), common scripts, Unicode `\d`/`\w`/`\s`/`\b`, and Unicode case folding (`(?i)`). Disable with `--no-default-features` for minimal ASCII-only builds.
 
 ### Replacing and Splitting
 
@@ -75,7 +83,7 @@ func main() -> regex.Result<()> {
 
 ### Multi-Pattern Sets and Raw Bytes
 
-Compile recurring patterns once into a `OnceLock<Regex>`, match many patterns in one pass with `RegexSet`, or match arbitrary `&[uint8]` slices with `regex/bytes`:
+Match many patterns in a single pass with `RegexSet`, or match arbitrary `&[uint8]` slices with `regex/bytes`:
 
 ```vertex
 import "regex"
@@ -93,10 +101,21 @@ func main() -> regex.Result<()> {
 }
 ```
 
-## Runnable Example
+## Packages
+
+- `regex` — UTF-8 regular expressions (`Regex`, `RegexSet`, `RegexBuilder`, `Captures`, `Match`, `NoExpand`).
+- `regex/bytes` — raw `&[uint8]` regular expressions (`Regex`, `RegexSet`, `RegexBuilder`, `Captures`, `Match`).
+
+## Examples
 
 ```bash
 vertex run ./examples/grep -- "fn|func" README.md
+```
+
+## Testing
+
+```bash
+vertex test
 ```
 
 ## License
